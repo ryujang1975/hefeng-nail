@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-kuse-mode="interactive">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>禾楓公主美學｜預約須知</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #fce4ec 40%, #f8bbd0 100%);
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Floating petals animation */
+    @keyframes floatPetal {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.05); }
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .petal {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50% 0 50% 0;
+      animation: floatPetal linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-title {
+      background: linear-gradient(135deg, #c2185b, #e91e8c, #f06292, #c2185b);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    .card-glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 182, 193, 0.5);
+      box-shadow: 0 8px 32px rgba(194, 24, 91, 0.08), 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .notice-item {
+      animation: fadeInUp 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    .notice-item:nth-child(1) { animation-delay: 0.2s; }
+    .notice-item:nth-child(2) { animation-delay: 0.4s; }
+    .notice-item:nth-child(3) { animation-delay: 0.6s; }
+    .notice-item:nth-child(4) { animation-delay: 0.8s; }
+
+    .heart-icon {
+      animation: heartbeat 1.5s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .sparkle-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #f48fb1;
+      border-radius: 50%;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #e91e8c, #c2185b);
+      box-shadow: 0 4px 20px rgba(233, 30, 140, 0.4);
+      transition: all 0.3s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(233, 30, 140, 0.5);
+    }
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .nail-img {
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(194,24,91,0.15);
+    }
+
+    .tag-badge {
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      border: 1px solid #f48fb1;
+      color: #c2185b;
+    }
+
+    .divider-flower::before,
+    .divider-flower::after {
+      content: '🌸';
+      font-size: 14px;
+    }
+
+    .notice-number {
+      background: linear-gradient(135deg, #e91e8c, #c2185b);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(233,30,140,0.35);
+    }
+
+    .store-tag {
+      background: rgba(255,255,255,0.9);
+      border: 1.5px solid #f48fb1;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      color: #c2185b;
+      font-weight: 600;
+    }
+
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    /* ===== Video Section ===== */
+    .video-hero-section { width: 100%; margin-bottom: 24px; }
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #1a0010;
+      box-shadow: 0 12px 40px rgba(194,24,91,0.25);
+      border: 2px solid rgba(255,182,193,0.5);
+    }
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      max-height: 420px;
+      object-fit: cover;
+    }
+    .video-label {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      background: rgba(194,24,91,0.78);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== Music Bar ===== */
+    .music-bar {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.92);
+      border: 1.5px solid #f48fb1;
+      border-radius: 30px;
+      padding: 8px 16px 8px 10px;
+      box-shadow: 0 4px 20px rgba(194,24,91,0.2);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    .music-bar:hover { transform: scale(1.04); }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .music-disc {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e91e8c, #c2185b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .music-disc.playing { animation: spin 3s linear infinite; }
+    .music-text { font-size: 11px; color: #c2185b; font-weight: 600; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="https://cdn.pixabay.com/audio/2023/05/16/audio_c8b8e7e8e8.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Floating petals -->
+  <div id="petals-container"></div>
+
+  <!-- Main wrapper -->
+  <div class="relative z-10 max-w-md mx-auto px-4 py-8 pb-16">
+
+    <!-- 🎬 Video Hero Section -->
+    <div class="video-hero-section">
+      <p class="text-center text-xs text-rose-400 font-bold tracking-widest mb-3">🎬 作品影片展示</p>
+      <div class="space-y-4">
+        <!-- Video 1 -->
+        <div class="video-wrapper">
+          <video
+            id="video1"
+            controls
+            playsinline
+            preload="metadata"
+            poster="https://api.kuse.ai/api/folder/v1/file/cf93392ed5c28d2c4d3ce03d01e1689bce53620c2c984878c93b944c7532d416_6057723.jpg"
+          >
+            <source src="https://api.kuse.ai/api/folder/v1/file/f341e1eebb81fff67f98c55860da21b9593bd0096ecc425f8d05de1145dd0336_6057725.mp4" type="video/mp4">
+            您的瀏覽器不支援影片播放
+          </video>
+          <span class="video-label">💅 美甲作品 Vol.1</span>
+        </div>
+        <!-- Video 2 -->
+        <div class="video-wrapper">
+          <video
+            id="video2"
+            controls
+            playsinline
+            preload="metadata"
+            poster="https://api.kuse.ai/api/folder/v1/file/5fc34d6d56b75972d10631283dbd2c192712c71dd746f6f01404eabcbf62e79a_6057724.jpg"
+          >
+            <source src="https://api.kuse.ai/api/folder/v1/file/ca49bb44367858abdda6bfb608aec0c19559555a5679f287552583da9300cd35_6057726.mp4" type="video/mp4">
+            您的瀏覽器不支援影片播放
+          </video>
+          <span class="video-label">💅 美甲作品 Vol.2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / Hero -->
+    <div class="text-center mb-8 animate-[fadeInUp_0.8s_ease-out_forwards]">
+      <!-- Logo area -->
+      <div class="relative inline-block mb-4">
+        <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-200 to-rose-300 flex items-center justify-center mx-auto shadow-lg border-2 border-white">
+          <span style="font-size:36px;">💅</span>
+        </div>
+        <span class="sparkle-dot" style="top:0;right:0;animation-delay:0s;"></span>
+        <span class="sparkle-dot" style="top:10px;left:-4px;animation-delay:0.7s;background:#ffd1dc;"></span>
+        <span class="sparkle-dot" style="bottom:5px;right:-3px;animation-delay:1.3s;background:#c2185b;"></span>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mb-1">
+        <span class="store-tag">✨ 禾楓公主美學</span>
+      </div>
+
+      <h1 class="hero-title text-4xl font-black leading-tight mt-3 mb-1">
+        預約須知
+      </h1>
+      <p class="text-rose-400 text-sm font-medium tracking-widest">BOOKING NOTICE</p>
+
+      <p class="text-gray-500 text-sm mt-3 leading-relaxed">
+        親愛的美甲小仙女們 <span class="heart-icon">🩷</span><br>
+        為了給您最棒的服務體驗，<br>請在預約前詳閱以下須知喔！
+      </p>
+    </div>
+
+    <!-- Nail art showcase image -->
+    <div class="card-glass rounded-3xl p-3 mb-6">
+      <img
+        src="https://api.kuse.ai/api/folder/v1/file/cf93392ed5c28d2c4d3ce03d01e1689bce53620c2c984878c93b944c7532d416_6057723.jpg"
+        alt="禾楓公主美學精緻美甲作品"
+        class="nail-img w-full"
+        style="max-height:260px;"
+      />
+      <p class="text-center text-xs text-rose-400 mt-2 font-medium">✨ 精緻手工美甲・每一款都是藝術品</p>
+    </div>
+
+    <!-- Notice Cards -->
+    <div class="space-y-4 mb-6">
+
+      <!-- Notice 1 -->
+      <div class="notice-item card-glass rounded-3xl p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="notice-number">1</div>
+          <div>
+            <h3 class="font-bold text-gray-800 text-base leading-snug">服務過程中的小小說明</h3>
+            <p class="text-xs text-rose-400 font-medium mt-0.5">Service Notice</p>
+          </div>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-sm text-gray-600 leading-relaxed">
+          <p class="mb-2">
+            🏪 老闆娘同時經營 <strong class="text-rose-500">2 間店</strong>——
+          </p>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="tag-badge text-xs px-3 py-1 rounded-full font-semibold">🚁 豪用無人機</span>
+            <span class="tag-badge text-xs px-3 py-1 rounded-full font-semibold">💅 禾楓美甲</span>
+          </div>
+          <p class="text-gray-500 leading-relaxed">
+            施作過程中，偶爾需要<strong class="text-gray-700">短暫起身</strong>至隔壁店服務其他客人、收款或拿取貨品，
+            大約會有 <strong class="text-rose-500">2～3 次</strong>的短暫離開。
+          </p>
+          <p class="mt-2 text-gray-500">
+            處理完畢後會立即回到美甲桌繼續為您服務，請您多多包涵與體諒 🙏
+          </p>
+        </div>
+      </div>
+
+      <!-- Notice 2 -->
+      <div class="notice-item card-glass rounded-3xl p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="notice-number">2</div>
+          <div>
+            <h3 class="font-bold text-gray-800 text-base leading-snug">彈性預約・互相體諒</h3>
+            <p class="text-xs text-rose-400 font-medium mt-0.5">Flexible Booking</p>
+          </div>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-sm text-gray-600 leading-relaxed">
+          <p class="mb-2">
+            🗓️ 雙方皆可彈性調整預約時間，包含：
+          </p>
+          <ul class="space-y-1.5 mb-3">
+            <li class="flex items-center gap-2">
+              <span class="text-rose-400">✅</span>
+              <span>取消預約</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="text-rose-400">✅</span>
+              <span>更改日期 / 時間</span>
+            </li>
+          </ul>
+          <div class="bg-white rounded-xl p-3 border border-pink-100">
+            <p class="text-rose-500 font-semibold text-xs mb-1">📌 溫馨提醒</p>
+            <p class="text-gray-500 text-xs leading-relaxed">
+              如需取消或更改，<strong class="text-gray-700">請於前一天通知</strong>，讓我們有足夠時間安排，感謝您的配合 💕
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice 3 (補充) -->
+      <div class="notice-item card-glass rounded-3xl p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="notice-number">3</div>
+          <div>
+            <h3 class="font-bold text-gray-800 text-base leading-snug">預約流程說明</h3>
+            <p class="text-xs text-rose-400 font-medium mt-0.5">How to Book</p>
+          </div>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-sm text-gray-600 leading-relaxed">
+          <div class="space-y-3">
+            <div class="flex items-start gap-3">
+              <span class="text-rose-400 font-bold text-base">①</span>
+              <p>私訊或來電告知 <strong class="text-gray-700">希望的日期與時間</strong></p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-rose-400 font-bold text-base">②</span>
+              <p>提供想做的 <strong class="text-gray-700">款式參考圖</strong>（可截圖傳送）</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-rose-400 font-bold text-base">③</span>
+              <p>確認時間後即完成預約，<strong class="text-gray-700">準時到場</strong>即可 ✨</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice 4 (補充) -->
+      <div class="notice-item card-glass rounded-3xl p-5">
+        <div class="flex items-start gap-3 mb-3">
+          <div class="notice-number">4</div>
+          <div>
+            <h3 class="font-bold text-gray-800 text-base leading-snug">其他注意事項</h3>
+            <p class="text-xs text-rose-400 font-medium mt-0.5">Additional Notes</p>
+          </div>
+        </div>
+        <div class="bg-pink-50 rounded-2xl p-4 text-sm text-gray-600 leading-relaxed">
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <span>🌸</span>
+              <span>施作前請先 <strong class="text-gray-700">卸除舊指甲</strong>，或可加購卸甲服務</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span>🌸</span>
+              <span>若有過敏史或特殊指甲狀況，<strong class="text-gray-700">請提前告知</strong></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span>🌸</span>
+              <span>請準時到場，<strong class="text-gray-700">遲到超過 15 分鐘</strong>將視情況調整款式或重新預約</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span>🌸</span>
+              <span>完成後如有任何問題，歡迎隨時聯繫，<strong class="text-gray-700">售後保固服務</strong>讓您安心</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Agreement Banner -->
+    <div class="card-glass rounded-3xl p-5 mb-6 text-center border-2 border-pink-200">
+      <div class="text-2xl mb-2">📋</div>
+      <h3 class="font-black text-gray-800 text-lg mb-2">《同意預約須知》</h3>
+      <p class="text-sm text-gray-500 leading-relaxed">
+        完成預約即代表您已閱讀並<strong class="text-rose-500">同意以上所有須知</strong>，<br>
+        感謝您的理解與配合，期待為您打造最美的指尖藝術 💅✨
+      </p>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center space-y-3 mb-8">
+      <a href="tel:0981379001" class="cta-btn block w-full text-white font-bold py-4 rounded-2xl text-base no-underline">
+        📞 立即來電預約  0981-379-001
+      </a>
+      <p class="text-xs text-gray-400">或私訊 IG / FB 粉絲專頁預約</p>
+    </div>
+
+    <!-- Store Info -->
+    <div class="card-glass rounded-3xl p-5 mb-6">
+      <h4 class="font-bold text-gray-700 text-sm mb-3 text-center">📍 店家資訊</h4>
+      <div class="space-y-2 text-sm text-gray-600">
+        <div class="flex items-center gap-2">
+          <span>💅</span>
+          <span><strong>禾楓公主美學</strong>（Hefeng Princess）</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>📞</span>
+          <span>0981-379-001</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>🏪</span>
+          <span>服務項目：美甲 / 美睫 / 熱蠟</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>🚁</span>
+          <span>隔壁：豪用無人科技股份有限公司</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Store photo -->
+    <div class="card-glass rounded-3xl p-3 mb-6">
+      <img
+        src="https://api.kuse.ai/api/folder/v1/file/5fc34d6d56b75972d10631283dbd2c192712c71dd746f6f01404eabcbf62e79a_6057724.jpg"
+        alt="禾楓公主美學店面位置"
+        class="nail-img w-full"
+        style="max-height:220px;"
+      />
+      <p class="text-center text-xs text-rose-400 mt-2 font-medium">📍 就在豪用無人科技隔壁・輕鬆找到我們</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center">
+      <p class="text-xs text-pink-300 font-medium tracking-widest mb-1">✨ 禾楓公主美學 ✨</p>
+      <p class="text-xs text-gray-400">Hefeng Princess Nail Art Studio</p>
+      <div class="flex justify-center gap-2 mt-3">
+        <span class="text-lg">🌸</span>
+        <span class="text-lg">💅</span>
+        <span class="text-lg">👑</span>
+        <span class="text-lg">💕</span>
+        <span class="text-lg">✨</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Music Control Bar -->
+  <div class="music-bar" id="musicBar" onclick="toggleMusic()">
+    <div class="music-disc" id="musicDisc">🎵</div>
+    <span class="music-text" id="musicText">點擊播放音樂</span>
+  </div>
+
+  <script>
+    // ===== Floating Petals =====
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('petals-container');
+      const colors = ['#f8bbd0', '#f48fb1', '#fce4ec', '#ffcdd2', '#ffd1dc', '#fff0f5'];
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.cssText = [
+          'left:' + (Math.random() * 100) + '%',
+          'top:-20px',
+          'background:' + color,
+          'opacity:' + (0.3 + Math.random() * 0.5),
+          'width:' + (6 + Math.random() * 10) + 'px',
+          'height:' + (6 + Math.random() * 10) + 'px',
+          'animation-duration:' + (8 + Math.random() * 12) + 's',
+          'animation-delay:' + (Math.random() * 10) + 's',
+          'border-radius:' + (Math.random() > 0.5 ? '50% 0 50% 0' : '50%')
+        ].join(';');
+        container.appendChild(petal);
+      }
+    });
+
+    // ===== Background Music =====
+    const bgMusic = document.getElementById('bgMusic');
+    const musicDisc = document.getElementById('musicDisc');
+    const musicText = document.getElementById('musicText');
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        bgMusic.pause();
+        musicDisc.classList.remove('playing');
+        musicText.textContent = '點擊播放音樂';
+      } else {
+        bgMusic.volume = 0.3;
+        bgMusic.play().catch(() => { musicText.textContent = '音樂載入中…'; });
+        musicDisc.classList.add('playing');
+        musicText.textContent = '🎶 音樂播放中';
+      }
+      musicPlaying = !musicPlaying;
+    }
+
+    // Auto-play on first user interaction (browser autoplay policy)
+    document.addEventListener('click', function autoPlay(e) {
+      if (e.target.closest('#musicBar')) return;
+      if (!musicPlaying) {
+        bgMusic.volume = 0.3;
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          musicDisc.classList.add('playing');
+          musicText.textContent = '🎶 音樂播放中';
+        }).catch(() => {});
+      }
+      document.removeEventListener('click', autoPlay);
+    });
+
+    // Dim bg music when video is playing
+    ['video1', 'video2'].forEach(function(id) {
+      const v = document.getElementById(id);
+      if (!v) return;
+      v.addEventListener('play',  function() { bgMusic.volume = 0.06; });
+      v.addEventListener('pause', function() { if (musicPlaying) bgMusic.volume = 0.3; });
+      v.addEventListener('ended', function() { if (musicPlaying) bgMusic.volume = 0.3; });
+    });
+  </script>
+
+  <!-- @@KUSE:SDK -->
+</body>
+</html>
